@@ -7,9 +7,11 @@ import {
   POLICY_FEES,
   POST_CONSTRUCTION_MINIMUM,
   POST_CONSTRUCTION_PASSES,
+  RESIDENTIAL_PACKAGES,
   STR_PLAN,
   STR_SIZES,
   TIMING_FEES,
+  type ResidentialPackageKey,
 } from '@/lib/pricing/prices'
 import {
   addOnUnitLabel,
@@ -62,6 +64,8 @@ const RES_EXAMPLES: [number, number, number][] = [
   [2500, 4, 3],
   [3200, 5, 4],
 ]
+
+const mult = (key: ResidentialPackageKey) => RESIDENTIAL_PACKAGES.find((p) => p.key === key)?.multiplier ?? 1
 
 export default function PricingPage() {
   const freqs = visibleFrequencies()
@@ -130,7 +134,8 @@ export default function PricingPage() {
             <h2 id="res" className="font-marcellus text-2xl">Residential</h2>
             <p className="font-marcellus text-sm opacity-70 max-w-3xl">
               Standard clean = $50 + $0.09 per sq ft + $25 per bedroom + $40 per bathroom, rounded to $5. Deep clean =
-              standard × 1.7. Move-in / move-out = standard × 2. The first visit of a recurring plan is a deep clean.
+              standard × {mult('deep')}. Move-in / move-out = standard × {mult('move')}, with everything included. The first
+              visit of a recurring plan is a deep clean.
               Homes over 3,500 sq ft get a custom quote. Examples:
             </p>
             <Table
@@ -141,8 +146,8 @@ export default function PricingPage() {
                   `${sq.toLocaleString()} sq ft · ${b} bd / ${ba} ba`,
                   formatMoney(r5(s)),
                   ...freqs.map((f) => <span key={f.key}>{formatMoney(r5(s * (1 - f.discount)))}</span>),
-                  formatMoney(r5(s * 1.7)),
-                  formatMoney(r5(s * 2)),
+                  formatMoney(r5(s * mult('deep'))),
+                  formatMoney(r5(s * mult('move'))),
                 ]
               })}
             />
@@ -194,18 +199,16 @@ export default function PricingPage() {
                         {a.note && <span className="block text-xs opacity-50">{a.note}</span>}
                       </span>,
                       strIds.has(a.id) ? addOnUnitLabel(a, 'str') : '—',
-                      resIds.has(a.id)
-                        ? a.includedIn?.includes('move') ? `${addOnUnitLabel(a, 'residential')}; included in move-out` : addOnUnitLabel(a, 'residential')
-                        : '—',
+                      resIds.has(a.id) ? addOnUnitLabel(a, 'residential') : '—',
                     ])}
                   />
                 )
               })}
             </div>
             <p className="font-marcellus text-sm opacity-70">
-              Residential add-ons are for one-time cleans; recurring cleaning has no add-ons. In a move-in / move-out
-              clean, inside kitchen cabinets are included. For anything priced per cabinet, window or door, you enter how
-              many and the price adds up for you.
+              Residential add-ons are for one-time standard and deep cleans. Recurring cleaning has no add-ons, and
+              move-in / move-out already includes everything. For anything priced per cabinet, window or door, you enter
+              how many and the price adds up for you.
             </p>
           </section>
 
