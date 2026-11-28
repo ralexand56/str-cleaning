@@ -1,7 +1,7 @@
 'use client'
 
-import { ADD_ON_GROUPS } from '@/lib/pricing/prices'
-import { addOnUnitLabel, visibleAddOns } from '@/lib/pricing/engine'
+import { ADD_ON_GROUPS, type ResidentialPackageKey } from '@/lib/pricing/prices'
+import { addOnIncluded, addOnUnitLabel, visibleAddOns } from '@/lib/pricing/engine'
 import type { QuoteOptions, SelectedAddOn, ServiceType } from '@/lib/pricing/types'
 import { AddOnIcon } from './AddOnIcon'
 
@@ -15,22 +15,24 @@ export function ProposedTag() {
 
 /**
  * Add-ons as picture tiles: icon, name, price and unit, a + / − counter for per-item add-ons.
- * In residential deep / move-out / first recurring visit, bundled tiles show "Included".
+ * Residential and short-term rental prices differ. Add-ons a package includes show "Included";
+ * residential recurring cleaning has no add-ons.
  */
 export function AddOnTiles({
   service,
   selected,
   onChange,
-  bundledIncluded,
+  resPackage,
   options,
 }: {
   service: ServiceType
   selected: SelectedAddOn[]
   onChange: (next: SelectedAddOn[]) => void
-  bundledIncluded: boolean
+  resPackage?: ResidentialPackageKey
   options?: QuoteOptions
 }) {
-  const addOns = visibleAddOns(service, options)
+  const addOns = visibleAddOns(service, options, resPackage)
+  const includedNames = addOns.filter((a) => addOnIncluded(a, resPackage)).map((a) => a.name.toLowerCase())
 
   function setQty(id: string, qty: number) {
     const rest = selected.filter((s) => s.id !== id)
@@ -39,9 +41,14 @@ export function AddOnTiles({
 
   return (
     <div className="flex flex-col gap-6">
-      {bundledIncluded && (
+      {service === 'residential' && resPackage === 'recurring' && (
         <p className="font-marcellus text-sm opacity-60">
-          Kitchen appliances, inside windows, blinds, baseboards and doors are already part of this clean.
+          Recurring cleaning has no add-ons. For inside appliances, cabinets or windows, book a deep clean.
+        </p>
+      )}
+      {includedNames.length > 0 && (
+        <p className="font-marcellus text-sm opacity-60">
+          {includedNames.join(', ').replace(/^./, (c) => c.toUpperCase())} {includedNames.length > 1 ? 'are' : 'is'} included in this clean.
         </p>
       )}
       {ADD_ON_GROUPS.map((group) => {
@@ -52,7 +59,7 @@ export function AddOnTiles({
             <p className="font-marcellus text-xs opacity-40 uppercase tracking-widest mb-3">{group}</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {items.map((a) => {
-                const included = bundledIncluded && !!a.bundled
+                const included = addOnIncluded(a, resPackage)
                 const sel = selected.find((s) => s.id === a.id)
                 const qty = sel?.qty ?? 0
                 const on = !included && qty > 0
@@ -82,7 +89,7 @@ export function AddOnTiles({
                         {a.proposed && <ProposedTag />}
                       </span>
                       <span className="font-marcellus text-xs opacity-55">
-                        {included ? 'Included in this clean' : addOnUnitLabel(a)}
+                        {included ? 'Included in this clean' : addOnUnitLabel(a, service)}
                         {!included && a.note ? ` · ${a.note}` : ''}
                       </span>
                     </button>

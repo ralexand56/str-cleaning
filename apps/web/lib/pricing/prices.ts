@@ -92,19 +92,24 @@ export interface ResidentialPackage {
   description: string
   /** Multiplier on the standard price. For recurring this is the first visit (always a deep clean). */
   multiplier: number
-  /** Bundled add-ons are included at $0 in this package. */
-  includesBundled: boolean
 }
 
+/** Package wording from Tatiana, Nov 28 2026 (based on what other cleaning companies include). */
 export const RESIDENTIAL_PACKAGES: ResidentialPackage[] = [
-  { key: 'recurring', label: 'Recurring cleaning',      multiplier: 1.7, includesBundled: true,
-    description: 'Weekly, every 2 weeks or monthly. The first visit is a deep clean.' },
-  { key: 'standard',  label: 'One-time standard clean', multiplier: 1,   includesBundled: false,
+  { key: 'recurring', label: 'Recurring cleaning',      multiplier: 1.7,
+    description:
+      'Weekly, every 2 weeks or monthly; the first visit is a deep clean. A dry clean to keep your home in shape between deep cleans: ' +
+      'we dust all surfaces, blinds, baseboards and the inside of window tracks, clean the kitchen and bathrooms, vacuum and mop floors, ' +
+      'and take out the trash. Windows, doors, inside appliances, inside cabinets and heavy stains or grease on cabinets are not included. ' +
+      'If you move appliances out, we can clean behind them too.' },
+  { key: 'standard',  label: 'One-time standard clean', multiplier: 1,
     description: 'Surfaces, kitchen and baths, dusting, floors, beds made, trash.' },
-  { key: 'deep',      label: 'Deep clean',              multiplier: 1.7, includesBundled: true,
-    description: 'Standard plus inside fridge, oven and microwave, windows and blinds inside, baseboards by hand, doors and frames, tile and grout.' },
-  { key: 'move',      label: 'Move-in / move-out',      multiplier: 2,   includesBundled: true,
-    description: 'Deep clean plus inside every cabinet, shelf and closet in an empty home.' },
+  { key: 'deep',      label: 'Deep clean',              multiplier: 1.7,
+    description:
+      'Everything in recurring, plus we wipe everything by hand: baseboards, tile and grout, cabinet fronts, stove cooktop, microwave, ' +
+      'handles, switches, and spot cleaning on doors. Inside fridge, oven, cabinets and windows are add-ons.' },
+  { key: 'move',      label: 'Move-in / move-out',      multiplier: 2,
+    description: 'Deep clean in an empty home, with inside kitchen cabinets included.' },
 ]
 
 export type FrequencyKey = 'weekly' | 'biweekly' | 'monthly'
@@ -179,8 +184,10 @@ export interface AddOn {
   /** Minimum quantity when perItem. */
   min?: number
   note?: string
-  /** Included at $0 in residential deep, move-in/out and the first recurring visit. */
-  bundled?: boolean
+  /** Residential price, when it differs from the short-term rental `price` (Tatiana, Nov 28 2026). */
+  residentialPrice?: number
+  /** Residential packages that include this add-on at no charge. */
+  includedIn?: ResidentialPackageKey[]
   residentialOnly?: boolean
   strOnly?: boolean
   /** Price is a fee plus a cost passed through at actual cost (shown as "plus cost"). */
@@ -191,18 +198,20 @@ export interface AddOn {
 export const ADD_ON_GROUPS = ['Kitchen', 'Windows and detail', 'Mess and pets', 'Laundry', 'Outdoor and other'] as const
 
 export const ADD_ONS: AddOn[] = [
-  { id: 'ao_fridge',        group: 'Kitchen', name: 'Inside fridge',            price: 30, unit: 'each',       icon: 'fridge',    bundled: true },
-  { id: 'ao_oven',          group: 'Kitchen', name: 'Inside oven',              price: 30, unit: 'each',       icon: 'oven',      bundled: true },
-  { id: 'ao_microwave',     group: 'Kitchen', name: 'Inside microwave',         price: 10, unit: 'each',       icon: 'microwave', bundled: true },
-  { id: 'ao_stove',         group: 'Kitchen', name: 'Stove deep clean',         price: 15, unit: 'each',       icon: 'stove',     bundled: true },
+  { id: 'ao_fridge',        group: 'Kitchen', name: 'Inside fridge',            price: 30, residentialPrice: 50, unit: 'each', icon: 'fridge' },
+  { id: 'ao_oven',          group: 'Kitchen', name: 'Inside oven',              price: 30, residentialPrice: 50, unit: 'each', icon: 'oven' },
+  { id: 'ao_microwave',     group: 'Kitchen', name: 'Inside microwave',         price: 10, residentialPrice: 15, unit: 'each', icon: 'microwave' },
+  { id: 'ao_stove',         group: 'Kitchen', name: 'Stove deep clean',         price: 15, residentialPrice: 30, unit: 'each', icon: 'stove' },
+  { id: 'ao_cabinets_inside', group: 'Kitchen', name: 'Inside kitchen cabinets', price: 8, residentialPrice: 15, unit: 'per cabinet', icon: 'cabinet', perItem: true, includedIn: ['move'] },
   { id: 'ao_cabinet_fronts',group: 'Kitchen', name: 'Greasy cabinet fronts, full degrease', price: 40, unit: 'per kitchen', icon: 'cabinet' },
   { id: 'ao_dish_extra',    group: 'Kitchen', name: 'Dishwashing, extra loads', price: 15, unit: 'per load',   icon: 'dishes',    perItem: true, note: 'First load included' },
 
-  { id: 'ao_win_in',   group: 'Windows and detail', name: 'Windows, inside',             price: 5,  unit: 'per window',    icon: 'window',      perItem: true, bundled: true },
+  { id: 'ao_win_in',   group: 'Windows and detail', name: 'Windows, inside',             price: 5,  unit: 'per window',    icon: 'window',      perItem: true },
   { id: 'ao_win_both', group: 'Windows and detail', name: 'Windows, inside and outside', price: 10, unit: 'per window',    icon: 'window-both', perItem: true },
-  { id: 'ao_blinds',   group: 'Windows and detail', name: 'Blinds',                      price: 5,  unit: 'per window',    icon: 'blinds',      perItem: true, bundled: true },
-  { id: 'ao_baseboards', group: 'Windows and detail', name: 'Baseboards by hand',        price: 8,  unit: 'per room',      icon: 'baseboard',   perItem: true, bundled: true },
-  { id: 'ao_doors',    group: 'Windows and detail', name: 'Doors and frames',            price: 5,  unit: 'per door',      icon: 'door',        perItem: true, bundled: true },
+  { id: 'ao_blinds',   group: 'Windows and detail', name: 'Blinds by hand',              price: 5,  unit: 'per window',    icon: 'blinds',      perItem: true },
+  // Part of every residential deep clean now, so offered on short-term rentals only.
+  { id: 'ao_baseboards', group: 'Windows and detail', name: 'Baseboards by hand',        price: 8,  unit: 'per room',      icon: 'baseboard',   perItem: true, strOnly: true },
+  { id: 'ao_doors',    group: 'Windows and detail', name: 'Washing doors and frames',    price: 5,  unit: 'per door',      icon: 'door',        perItem: true },
   { id: 'ao_walls',    group: 'Windows and detail', name: 'Wipe walls',                  price: 25, unit: 'per wall side', icon: 'wall',        perItem: true },
   { id: 'ao_spot',     group: 'Windows and detail', name: 'Fabric or carpet spot',       price: 20, unit: 'per spot',      icon: 'spot',        perItem: true },
   { id: 'ao_ceiling_fans', group: 'Windows and detail', name: 'Ceiling fans',            price: 10, unit: 'per fan',       icon: 'fan',         perItem: true },

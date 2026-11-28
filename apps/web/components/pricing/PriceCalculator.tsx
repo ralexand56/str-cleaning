@@ -6,7 +6,7 @@ import { calculateQuote, formatMoney } from '@/lib/pricing/engine'
 import { FIRST_TIME_DISCOUNT } from '@/lib/pricing/prices'
 import {
   DEFAULT_CALC_STATE,
-  bundledIncluded,
+  resPackageOf,
   encodeCalcState,
   isMonthlyPlan,
   toQuoteInput,
@@ -36,7 +36,7 @@ export function PriceCalculator({ initial }: { initial?: Partial<CalcState> }) {
               service={state.service}
               selected={state.addOns}
               onChange={(addOns) => update({ addOns })}
-              bundledIncluded={bundledIncluded(state)}
+              resPackage={resPackageOf(state)}
             />
           </div>
         )}

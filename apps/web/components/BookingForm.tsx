@@ -27,8 +27,11 @@ import {
   describeProperty,
   formatMoney,
   visibleAddOns,
+  addOnIncluded,
+  addOnPrice,
+  addOnUnitLabel,
 } from '@/lib/pricing/engine'
-import { DEFAULT_CALC_STATE, bundledIncluded, isMonthlyPlan, toQuoteInput, type CalcState } from '@/lib/pricing/calcState'
+import { DEFAULT_CALC_STATE, resPackageOf, isMonthlyPlan, toQuoteInput, type CalcState } from '@/lib/pricing/calcState'
 import { packageKeyOf } from '@/lib/pricing/jobType'
 import {
   ACCESS_METHODS,
@@ -267,9 +270,9 @@ export function BookingForm({ initial }: { initial?: CalcState }) {
     const on = !intake.checklist.includes(key)
     updateIntake({ checklist: on ? [...intake.checklist, key] : intake.checklist.filter((k) => k !== key) })
     if (!item?.addOnIds || calc.service === 'post_construction') return
-    const available = new Set(visibleAddOns(calc.service).map((a) => a.id))
-    const incl = bundledIncluded(calc)
-    const ids = item.addOnIds.filter((id) => available.has(id) && !(incl && ADD_ONS.find((a) => a.id === id)?.bundled))
+    const pkg = resPackageOf(calc)
+    const available = visibleAddOns(calc.service, undefined, pkg).filter((a) => !addOnIncluded(a, pkg))
+    const ids = item.addOnIds.filter((id) => available.some((a) => a.id === id))
     if (!ids.length) return
     const rest = calc.addOns.filter((a) => !ids.includes(a.id))
     updateCalc({ addOns: on ? [...rest, ...ids.map((id) => ({ id, qty: 1 }))] : rest })
@@ -278,10 +281,11 @@ export function BookingForm({ initial }: { initial?: CalcState }) {
   function checklistPrice(key: string): string | null {
     const item = CHECKLIST.find((c) => c.key === key)
     if (!item?.addOnIds || calc.service === 'post_construction') return null
-    const available = visibleAddOns(calc.service).filter((a) => item.addOnIds!.includes(a.id))
+    const pkg = resPackageOf(calc)
+    const available = visibleAddOns(calc.service, undefined, pkg).filter((a) => item.addOnIds!.includes(a.id))
     if (!available.length) return null
-    if (bundledIncluded(calc) && available.every((a) => a.bundled)) return 'Included'
-    return available.map((a) => `${formatMoney(a.price)} ${a.unit}`).join(' / ')
+    if (available.every((a) => addOnIncluded(a, pkg))) return 'Included'
+    return available.map((a) => addOnUnitLabel(a, calc.service)).join(' / ')
   }
 
   async function handleSubmit() {
@@ -295,7 +299,7 @@ export function BookingForm({ initial }: { initial?: CalcState }) {
             }))
           : quoteInput.addOns.map((sel) => {
               const a = ADD_ONS.find((x) => x.id === sel.id)
-              return { id: sel.id, qty: sel.qty, label: a?.name ?? sel.id, unitPrice: a?.price ?? 0 }
+              return { id: sel.id, qty: sel.qty, label: a?.name ?? sel.id, unitPrice: a ? addOnPrice(a, quoteInput.service) : 0 }
             })
 
       await submitBooking({
@@ -479,7 +483,7 @@ export function BookingForm({ initial }: { initial?: CalcState }) {
         return calc.service === 'post_construction' ? null : (
           <div className="flex flex-col gap-4">
             <p className="font-marcellus text-sm opacity-70">Optional. Tap anything you’d like added, or just press Continue if you don’t need any.</p>
-            <AddOnTiles service={calc.service} selected={calc.addOns} onChange={(addOns) => updateCalc({ addOns })} bundledIncluded={bundledIncluded(calc)} />
+            <AddOnTiles service={calc.service} selected={calc.addOns} onChange={(addOns) => updateCalc({ addOns })} resPackage={resPackageOf(calc)} />
           </div>
         )
 
