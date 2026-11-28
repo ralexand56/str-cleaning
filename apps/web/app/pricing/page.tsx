@@ -66,7 +66,11 @@ const RES_EXAMPLES: [number, number, number][] = [
 export default function PricingPage() {
   const freqs = visibleFrequencies()
   const pcItems = visiblePostConstructionItems()
-  const addOns = [...new Map([...visibleAddOns('str'), ...visibleAddOns('residential')].map((a) => [a.id, a])).values()]
+  const strAddOns = visibleAddOns('str')
+  const resAddOns = visibleAddOns('residential', undefined, 'deep')
+  const strIds = new Set(strAddOns.map((a) => a.id))
+  const resIds = new Set(resAddOns.map((a) => a.id))
+  const addOns = [...new Map([...strAddOns, ...resAddOns].map((a) => [a.id, a])).values()]
 
   return (
     <div className="min-h-screen flex flex-col bg-stone text-dark-brown">
@@ -182,23 +186,26 @@ export default function PricingPage() {
                 return (
                   <Table
                     key={g}
-                    head={[g, 'Price']}
+                    head={[g, 'Short-term rental', 'Residential']}
                     rows={list.map((a) => [
                       <span key={a.id}>
                         {a.name}
-                        {a.residentialOnly ? ' (residential)' : a.strOnly ? ' (short-term rentals)' : ''}
                         {a.proposed && <ProposedTag />}
                         {a.note && <span className="block text-xs opacity-50">{a.note}</span>}
                       </span>,
-                      addOnUnitLabel(a),
+                      strIds.has(a.id) ? addOnUnitLabel(a, 'str') : '—',
+                      resIds.has(a.id)
+                        ? a.includedIn?.includes('move') ? `${addOnUnitLabel(a, 'residential')}; included in move-out` : addOnUnitLabel(a, 'residential')
+                        : '—',
                     ])}
                   />
                 )
               })}
             </div>
             <p className="font-marcellus text-sm opacity-70">
-              In a residential deep clean, move-in / move-out and the first recurring visit, the kitchen appliances, inside
-              windows, blinds, baseboards and doors are included.
+              Residential add-ons are for one-time cleans; recurring cleaning has no add-ons. In a move-in / move-out
+              clean, inside kitchen cabinets are included. For anything priced per cabinet, window or door, you enter how
+              many and the price adds up for you.
             </p>
           </section>
 

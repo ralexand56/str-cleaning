@@ -12,6 +12,7 @@ import {
   FIRST_TIME_DISCOUNT,
   TIMING_FEES,
   type AddOn,
+  type ResidentialPackageKey,
   type StrPackage,
   type StrSize,
 } from './prices'
@@ -50,8 +51,10 @@ export function visibleFrequencies(opts?: QuoteOptions) {
   return FREQUENCIES.filter((f) => !f.proposed || showProposed(opts))
 }
 
-export function visibleAddOns(service: ServiceType, opts?: QuoteOptions): AddOn[] {
+/** Add-ons offered for a service. Residential recurring cleaning has none (Tatiana, Nov 28 2026). */
+export function visibleAddOns(service: ServiceType, opts?: QuoteOptions, resPackage?: ResidentialPackageKey): AddOn[] {
   if (service === 'post_construction') return []
+  if (service === 'residential' && resPackage === 'recurring') return []
   return ADD_ONS.filter(
     (a) =>
       (!a.proposed || showProposed(opts)) &&
@@ -85,8 +88,18 @@ export function residentialPackagePrice(sqft: number, beds: number, baths: numbe
   return r5(residentialStandard(sqft, beds, baths) * multiplier)
 }
 
-export function addOnUnitLabel(a: AddOn): string {
-  return `${formatMoney(a.price)} ${a.unit}`
+/** Residential and short-term rental add-on prices are kept separate. */
+export function addOnPrice(a: AddOn, service: ServiceType): number {
+  return service === 'residential' && a.residentialPrice != null ? a.residentialPrice : a.price
+}
+
+export function addOnUnitLabel(a: AddOn, service: ServiceType): string {
+  return `${formatMoney(addOnPrice(a, service))} ${a.unit}`
+}
+
+/** True when this residential package includes the add-on at no charge. */
+export function addOnIncluded(a: AddOn, resPackage?: ResidentialPackageKey): boolean {
+  return !!resPackage && !!a.includedIn?.includes(resPackage)
 }
 
 // ─── Building blocks ─────────────────────────────────────────────────────────
@@ -98,22 +111,22 @@ function addOnQty(a: AddOn, qty: number): number {
 function addOnLines(
   selected: SelectedAddOn[],
   service: ServiceType,
-  bundledIncluded: boolean,
+  resPackage: ResidentialPackageKey | undefined,
   opts?: QuoteOptions,
 ): QuoteLine[] {
-  const allowed = new Set(visibleAddOns(service, opts).map((a) => a.id))
+  const allowed = new Set(visibleAddOns(service, opts, resPackage).map((a) => a.id))
   const lines: QuoteLine[] = []
   for (const sel of selected) {
     const a = ADD_ONS.find((x) => x.id === sel.id)
     if (!a || !allowed.has(a.id)) continue
-    if (bundledIncluded && a.bundled) {
+    if (addOnIncluded(a, resPackage)) {
       lines.push({ label: a.name, amount: 0, included: true })
       continue
     }
     const q = addOnQty(a, sel.qty)
     lines.push({
       label: a.perItem ? `${a.name} × ${q}` : a.name,
-      amount: a.price * q,
+      amount: addOnPrice(a, service) * q,
       proposed: a.proposed,
     })
   }
@@ -166,7 +179,7 @@ function quoteStr(input: StrQuoteInput, opts?: QuoteOptions): Quote {
   if (proposed && !showProposed(opts)) return unavailable('We’ll quote this package for you.')
 
   const lines: QuoteLine[] = []
-  const addOns = addOnLines(input.addOns, 'str', false, opts)
+  const addOns = addOnLines(input.addOns, 'str', undefined, opts)
 
   if (pkg.monthly) {
     lines.push({
@@ -232,7 +245,7 @@ function quoteResidential(input: ResidentialQuoteInput, opts?: QuoteOptions): Qu
   if (pkg.key === 'recurring') {
     lines.push({ label: `First visit, deep clean (${home})`, amount: r5(std * pkg.multiplier) })
     if (input.firstTime) lines.push(firstTimeLine(r5(std * pkg.multiplier)))
-    lines.push(...addOnLines(input.addOns, 'residential', true, opts), ...timingLines(input.timing))
+    lines.push(...timingLines(input.timing))
 
     const freq = visibleFrequencies(opts).find((f) => f.key === input.frequency)
     const freqLabel = FREQUENCIES.find((f) => f.key === input.frequency)?.label.toLowerCase() ?? 'recurring'
@@ -241,7 +254,7 @@ function quoteResidential(input: ResidentialQuoteInput, opts?: QuoteOptions): Qu
         lines,
         period: 'visit',
         subs: [{ label: `Then per visit, ${freqLabel}`, amount: null }],
-        notes: ['The first visit is a deep clean. We’ll confirm your recurring per-visit rate with you before your first clean. Add-ons on later visits are billed when done.'],
+        notes: ['The first visit is a deep clean. We’ll confirm your recurring per-visit rate with you before your first clean.'],
         quoteRequired: false,
       })
     }
@@ -254,7 +267,7 @@ function quoteResidential(input: ResidentialQuoteInput, opts?: QuoteOptions): Qu
         { label: 'About per month', amount: Math.round(visit * freq.visitsPerMonth) },
       ],
       notes: [
-        `${freq.label} visits are ${Math.round(freq.discount * 100)}% off a one-time standard clean (${formatMoney(r5(std))}). Add-ons on later visits are billed when done.`,
+        `${freq.label} visits are ${Math.round(freq.discount * 100)}% off a one-time standard clean (${formatMoney(r5(std))}).`,
       ],
       quoteRequired: false,
     })
@@ -263,7 +276,7 @@ function quoteResidential(input: ResidentialQuoteInput, opts?: QuoteOptions): Qu
 
   lines.push({ label: `${pkg.label} (${home})`, amount: r5(std * pkg.multiplier) })
   if (input.firstTime) lines.push(firstTimeLine(r5(std * pkg.multiplier)))
-  lines.push(...addOnLines(input.addOns, 'residential', pkg.includesBundled, opts), ...timingLines(input.timing))
+  lines.push(...addOnLines(input.addOns, 'residential', pkg.key, opts), ...timingLines(input.timing))
   return finish({ lines, period: 'visit', subs: [], notes: [], quoteRequired: false })
 }
 

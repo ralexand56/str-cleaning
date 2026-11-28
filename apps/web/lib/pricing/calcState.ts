@@ -54,9 +54,9 @@ export const DEFAULT_CALC_STATE: CalcState = {
   firstTime: false,
 }
 
-/** Residential deep, move-in/out and the first recurring visit include the bundled add-ons. */
-export function bundledIncluded(s: CalcState): boolean {
-  return s.service === 'residential' && !!RESIDENTIAL_PACKAGES.find((p) => p.key === s.resPackage)?.includesBundled
+/** The residential package, which decides which add-ons are offered and which are included. */
+export function resPackageOf(s: CalcState): ResidentialPackageKey | undefined {
+  return s.service === 'residential' ? s.resPackage : undefined
 }
 
 export function isMonthlyPlan(s: CalcState): boolean {

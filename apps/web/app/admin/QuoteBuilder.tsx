@@ -5,8 +5,8 @@ import { AddOnTiles } from '@/components/pricing/AddOnTiles'
 import { QuoteSummary } from '@/components/pricing/QuoteSummary'
 import { FirstTimeToggle, ServiceInputs, ServiceTabs, TimingInputs } from '@/components/pricing/ServiceInputs'
 import { ADD_ONS, POST_CONSTRUCTION_ITEMS } from '@/lib/pricing/prices'
-import { calculateQuote, describePackage, describeProperty } from '@/lib/pricing/engine'
-import { DEFAULT_CALC_STATE, bundledIncluded, isMonthlyPlan, toQuoteInput, type CalcState } from '@/lib/pricing/calcState'
+import { addOnPrice, calculateQuote, describePackage, describeProperty } from '@/lib/pricing/engine'
+import { DEFAULT_CALC_STATE, resPackageOf, isMonthlyPlan, toQuoteInput, type CalcState } from '@/lib/pricing/calcState'
 import { packageKeyOf } from '@/lib/pricing/jobType'
 import { createManualJob } from '@/app/actions/admin/createManualJob'
 
@@ -37,7 +37,7 @@ export function QuoteBuilder({ onCreated }: { onCreated?: (jobId: string) => voi
             }))
           : input.addOns.map((s) => {
               const a = ADD_ONS.find((x) => x.id === s.id)
-              return { id: s.id, qty: s.qty, label: a?.name ?? s.id, unitPrice: a?.price ?? 0 }
+              return { id: s.id, qty: s.qty, label: a?.name ?? s.id, unitPrice: a ? addOnPrice(a, input.service) : 0 }
             })
       const id = await createManualJob({
         service: calc.service,
@@ -74,7 +74,7 @@ export function QuoteBuilder({ onCreated }: { onCreated?: (jobId: string) => voi
               service={calc.service}
               selected={calc.addOns}
               onChange={(addOns) => update({ addOns })}
-              bundledIncluded={bundledIncluded(calc)}
+              resPackage={resPackageOf(calc)}
               options={ADMIN_OPTIONS}
             />
           )}
