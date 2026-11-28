@@ -51,10 +51,10 @@ export function visibleFrequencies(opts?: QuoteOptions) {
   return FREQUENCIES.filter((f) => !f.proposed || showProposed(opts))
 }
 
-/** Add-ons offered for a service. Residential recurring cleaning has none (Tatiana, Nov 28 2026). */
+/** Add-ons offered for a service. Residential recurring and move-in/out have none (Tatiana, Nov 28 2026). */
 export function visibleAddOns(service: ServiceType, opts?: QuoteOptions, resPackage?: ResidentialPackageKey): AddOn[] {
   if (service === 'post_construction') return []
-  if (service === 'residential' && resPackage === 'recurring') return []
+  if (service === 'residential' && (resPackage === 'recurring' || resPackage === 'move')) return []
   return ADD_ONS.filter(
     (a) =>
       (!a.proposed || showProposed(opts)) &&

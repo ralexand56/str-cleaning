@@ -46,6 +46,11 @@ export function AddOnTiles({
           Recurring cleaning has no add-ons. For inside appliances, cabinets or windows, book a deep clean.
         </p>
       )}
+      {service === 'residential' && resPackage === 'move' && (
+        <p className="font-marcellus text-sm opacity-60">
+          Move-in / move-out includes everything, so there are no add-ons.
+        </p>
+      )}
       {includedNames.length > 0 && (
         <p className="font-marcellus text-sm opacity-60">
           {includedNames.join(', ').replace(/^./, (c) => c.toUpperCase())} {includedNames.length > 1 ? 'are' : 'is'} included in this clean.

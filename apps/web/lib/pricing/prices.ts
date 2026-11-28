@@ -108,8 +108,11 @@ export const RESIDENTIAL_PACKAGES: ResidentialPackage[] = [
     description:
       'Everything in recurring, plus we wipe everything by hand: baseboards, tile and grout, cabinet fronts, stove cooktop, microwave, ' +
       'handles, switches, and spot cleaning on doors. Inside fridge, oven, cabinets and windows are add-ons.' },
-  { key: 'move',      label: 'Move-in / move-out',      multiplier: 2,
-    description: 'Deep clean in an empty home, with inside kitchen cabinets included.' },
+  // All-inclusive, no add-ons (Tatiana, Nov 28 2026).
+  { key: 'move',      label: 'Move-in / move-out',      multiplier: 2.5,
+    description:
+      'Everything in deep clean, plus inside the fridge, oven, microwave, all cabinets and drawers, stove deep clean, ' +
+      'washer and dryer inside (and visible outside), inside windows and blinds, and spot cleaning on doors and frames.' },
 ]
 
 export type FrequencyKey = 'weekly' | 'biweekly' | 'monthly'
@@ -202,7 +205,7 @@ export const ADD_ONS: AddOn[] = [
   { id: 'ao_oven',          group: 'Kitchen', name: 'Inside oven',              price: 30, residentialPrice: 50, unit: 'each', icon: 'oven' },
   { id: 'ao_microwave',     group: 'Kitchen', name: 'Inside microwave',         price: 10, residentialPrice: 15, unit: 'each', icon: 'microwave' },
   { id: 'ao_stove',         group: 'Kitchen', name: 'Stove deep clean',         price: 15, residentialPrice: 30, unit: 'each', icon: 'stove' },
-  { id: 'ao_cabinets_inside', group: 'Kitchen', name: 'Inside kitchen cabinets', price: 8, residentialPrice: 15, unit: 'per cabinet', icon: 'cabinet', perItem: true, includedIn: ['move'] },
+  { id: 'ao_cabinets_inside', group: 'Kitchen', name: 'Inside kitchen cabinets', price: 8, residentialPrice: 15, unit: 'per cabinet', icon: 'cabinet', perItem: true },
   { id: 'ao_cabinet_fronts',group: 'Kitchen', name: 'Greasy cabinet fronts, full degrease', price: 40, unit: 'per kitchen', icon: 'cabinet' },
   { id: 'ao_dish_extra',    group: 'Kitchen', name: 'Dishwashing, extra loads', price: 15, unit: 'per load',   icon: 'dishes',    perItem: true, note: 'First load included' },
 
