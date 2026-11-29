@@ -66,6 +66,7 @@ export function PriceCalculator({ initial }: { initial?: Partial<CalcState> }) {
             Get a quote
           </Link>
         </div>
+        <p className="font-marcellus text-xs text-center opacity-55">Fully insured and bonded</p>
       </aside>
 
       <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-stone/95 backdrop-blur border-t border-dark-brown/15 px-4 py-3 flex items-center justify-between gap-4">
