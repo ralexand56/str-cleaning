@@ -681,6 +681,7 @@ export function BookingForm({ initial }: { initial?: CalcState }) {
             </div>
             <p className="font-marcellus text-sm opacity-60 max-w-lg">
               This is a request, not a confirmed booking. We review it and confirm your final price and time.
+              STR Cleaning Crew is fully insured and bonded.
             </p>
             <button
               type="button"

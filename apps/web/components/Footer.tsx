@@ -10,6 +10,7 @@ export default function Footer() {
           <div>
             <p className="text-base font-marcellus mb-2">Location</p>
             <p className="text-sm">Laguna Hills, CA</p>
+            <p className="text-sm mt-1">Insured &amp; bonded</p>
           </div>
           <div>
             <Link href="/contact" className="text-base font-marcellus mb-2 block text-dark-brown hover:opacity-70 transition-opacity no-underline">

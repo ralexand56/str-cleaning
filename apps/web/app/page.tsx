@@ -36,6 +36,7 @@ export default function HomePage() {
             an unparalleled commitment to excellence. We cater to discerning clients
             who appreciate the art of a truly pristine environment.
           </p>
+          <p className="font-marcellus text-sm uppercase tracking-widest opacity-60 -mt-6 mb-10">Fully insured and bonded</p>
           <Link
             href="/about"
             className="inline-block self-start px-10 py-4 rounded-full bg-dark-brown text-stone font-marcellus text-base no-underline transition-opacity hover:opacity-75"
