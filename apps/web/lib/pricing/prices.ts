@@ -108,11 +108,13 @@ export const RESIDENTIAL_PACKAGES: ResidentialPackage[] = [
     description:
       'Everything in recurring, plus we wipe everything by hand: baseboards, tile and grout, cabinet fronts, stove cooktop, microwave, ' +
       'handles, switches, and spot cleaning on doors. Inside fridge, oven, cabinets and windows are add-ons.' },
-  // All-inclusive, no add-ons (Tatiana, Nov 28 2026).
+  // All-inclusive, no add-ons (Tatiana, Nov 28 2026). Empty-home and appliance notes: Tatiana voice note, Nov 29 2026.
   { key: 'move',      label: 'Move-in / move-out',      multiplier: 2.5,
     description:
       'Everything in deep clean, plus inside the fridge, oven, microwave, all cabinets and drawers, stove deep clean, ' +
-      'washer and dryer inside (and visible outside), inside windows and blinds, and spot cleaning on doors and frames.' },
+      'washer and dryer inside (and visible outside), inside windows and blinds, and spot cleaning on doors and frames. ' +
+      'The home should be empty of trash, furniture and personal belongings; we clean, we don’t haul anything away. ' +
+      'To clean behind appliances, please pull them out before we arrive.' },
 ]
 
 export type FrequencyKey = 'weekly' | 'biweekly' | 'monthly'
