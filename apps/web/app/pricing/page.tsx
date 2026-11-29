@@ -1,28 +1,7 @@
 import { Navbar } from '@/components/Navbar'
 import { PriceCalculator } from '@/components/pricing/PriceCalculator'
-import { ProposedTag } from '@/components/pricing/AddOnTiles'
-import {
-  ADD_ON_GROUPS,
-  CARD_POLICY,
-  POLICY_FEES,
-  POST_CONSTRUCTION_MINIMUM,
-  POST_CONSTRUCTION_PASSES,
-  RESIDENTIAL_PACKAGES,
-  STR_PLAN,
-  STR_SIZES,
-  TIMING_FEES,
-  type ResidentialPackageKey,
-} from '@/lib/pricing/prices'
-import {
-  addOnUnitLabel,
-  formatMoney,
-  r5,
-  residentialStandard,
-  visibleAddOns,
-  visibleFrequencies,
-  visiblePostConstructionItems,
-  strPlanSavings,
-} from '@/lib/pricing/engine'
+import { CARD_POLICY, POLICY_FEES, STR_PLAN, TIMING_FEES } from '@/lib/pricing/prices'
+import { formatMoney } from '@/lib/pricing/engine'
 import { SHOW_PROPOSED } from '@/lib/pricing/visibility'
 import { serviceAreaText } from '@/lib/booking/serviceArea'
 
@@ -56,26 +35,7 @@ function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
   )
 }
 
-const RES_EXAMPLES: [number, number, number][] = [
-  [650, 1, 1],
-  [1000, 2, 2],
-  [1500, 3, 2],
-  [2000, 3, 3],
-  [2500, 4, 3],
-  [3200, 5, 4],
-]
-
-const mult = (key: ResidentialPackageKey) => RESIDENTIAL_PACKAGES.find((p) => p.key === key)?.multiplier ?? 1
-
 export default function PricingPage() {
-  const freqs = visibleFrequencies()
-  const pcItems = visiblePostConstructionItems()
-  const strAddOns = visibleAddOns('str')
-  const resAddOns = visibleAddOns('residential', undefined, 'deep')
-  const strIds = new Set(strAddOns.map((a) => a.id))
-  const resIds = new Set(resAddOns.map((a) => a.id))
-  const addOns = [...new Map([...strAddOns, ...resAddOns].map((a) => [a.id, a])).values()]
-
   return (
     <div className="min-h-screen flex flex-col bg-stone text-dark-brown">
       <Navbar />
@@ -101,115 +61,16 @@ export default function PricingPage() {
             <PriceCalculator />
           </section>
 
-          <section aria-labelledby="str" className="flex flex-col gap-5">
-            <h2 id="str" className="font-marcellus text-2xl">Short-term rentals</h2>
-            <Table
-              head={['Size', 'Trial turnover', 'Standard plan /mo', 'Plan saves /mo', 'Extra turnover on a plan', 'Premium Care /mo']}
-              rows={STR_SIZES.map((s) => [
-                <span key="l">{s.label}<span className="block text-xs opacity-50">{s.sqft}</span></span>,
-                formatMoney(s.turnover),
-                formatMoney(s.standardPlan),
-                formatMoney(strPlanSavings(s)),
-                formatMoney(s.extraTurnover),
-                formatMoney(s.premiumPlan),
-              ])}
-            />
-            <Table
-              head={['Size', 'Seasonal deep clean', 'STR start-up']}
-              rows={STR_SIZES.map((s) => [
-                s.label,
-                formatMoney(s.seasonal),
-                formatMoney(s.startup),
-              ])}
-            />
-            <ul className="font-marcellus text-sm opacity-70 list-disc pl-5 flex flex-col gap-1.5">
-              <li>Try one turnover first. Join the Standard plan within {STR_PLAN.trialCreditDays} days and we take the trial off your first month.</li>
+          <section aria-labelledby="terms" className="flex flex-col gap-5">
+            <h2 id="terms" className="font-marcellus text-2xl">Good to know</h2>
+            <ul className="font-marcellus text-sm opacity-70 list-disc pl-5 flex flex-col gap-1.5 max-w-3xl">
+              <li>Short-term rentals: try one turnover first. Join the Standard plan within {STR_PLAN.trialCreditDays} days and we take the trial off your first month.</li>
               <li>Monthly plans include {STR_PLAN.includedTurnovers} turnovers. In a month with fewer bookings the crew uses the time for a deeper clean.</li>
               <li>3-month minimum, then month to month with 30 days’ notice. Prepay quarterly or yearly for 10% off.</li>
               <li>Charging cameras, locks and smart devices is included in every turnover.</li>
+              <li>Residential homes over 3,500 sq ft get a custom quote.</li>
+              <li>Post-construction: if builders are still working and an area needs another pass, the extra pass is quoted separately. Not included: debris haul-away, paint or grout removal beyond light scraping.</li>
             </ul>
-          </section>
-
-          <section aria-labelledby="res" className="flex flex-col gap-5">
-            <h2 id="res" className="font-marcellus text-2xl">Residential</h2>
-            <p className="font-marcellus text-sm opacity-70 max-w-3xl">
-              Standard clean = $50 + $0.09 per sq ft + $25 per bedroom + $40 per bathroom, rounded to $5. Deep clean =
-              standard × {mult('deep')}. Move-in / move-out = standard × {mult('move')}, with everything included. The first
-              visit of a recurring plan is a deep clean.
-              Homes over 3,500 sq ft get a custom quote. Examples:
-            </p>
-            <Table
-              head={['Home', 'Standard', ...freqs.map((f) => f.label), 'Deep', 'Move-in / out']}
-              rows={RES_EXAMPLES.map(([sq, b, ba]) => {
-                const s = residentialStandard(sq, b, ba)
-                return [
-                  `${sq.toLocaleString()} sq ft · ${b} bd / ${ba} ba`,
-                  formatMoney(r5(s)),
-                  ...freqs.map((f) => <span key={f.key}>{formatMoney(r5(s * (1 - f.discount)))}</span>),
-                  formatMoney(r5(s * mult('deep'))),
-                  formatMoney(r5(s * mult('move'))),
-                ]
-              })}
-            />
-            {freqs.length > 0 && (
-              <p className="font-marcellus text-sm opacity-70">
-                Recurring visits: {freqs.map((f) => `${f.label.toLowerCase()} ${Math.round(f.discount * 100)}% off`).join(', ')} a one-time standard clean.
-                {freqs.some((f) => f.proposed) && <ProposedTag />}
-              </p>
-            )}
-          </section>
-
-          <section aria-labelledby="pc" className="flex flex-col gap-5">
-            <h2 id="pc" className="font-marcellus text-2xl">Post-construction</h2>
-            <Table
-              head={['Service', 'Price']}
-              rows={[
-                ...POST_CONSTRUCTION_PASSES.map((p) => [
-                  <span key="l">{p.label}<span className="block text-xs opacity-50">{p.description}</span></span>,
-                  `$${p.rate.toFixed(2)} / sq ft`,
-                ]),
-                ...pcItems.map((i) => [
-                  <span key={i.key}>{i.label}{i.proposed && <ProposedTag />}</span>,
-                  `${formatMoney(i.price)} ${i.unit.startsWith('per') ? i.unit.split(',')[0] : i.unit}`,
-                ]),
-                ['Job minimum', formatMoney(POST_CONSTRUCTION_MINIMUM.amount)],
-              ]}
-            />
-            <p className="font-marcellus text-sm opacity-70 max-w-3xl">
-              Windows are always priced on top of the sq ft price. If builders are still working and an area needs another
-              pass, the extra pass is quoted separately. Not included: debris haul-away, paint or grout removal beyond light
-              scraping.
-            </p>
-          </section>
-
-          <section aria-labelledby="addons" className="flex flex-col gap-5">
-            <h2 id="addons" className="font-marcellus text-2xl">Add-ons</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {ADD_ON_GROUPS.map((g) => {
-                const list = addOns.filter((a) => a.group === g)
-                if (!list.length) return null
-                return (
-                  <Table
-                    key={g}
-                    head={[g, 'Short-term rental', 'Residential']}
-                    rows={list.map((a) => [
-                      <span key={a.id}>
-                        {a.name}
-                        {a.proposed && <ProposedTag />}
-                        {a.note && <span className="block text-xs opacity-50">{a.note}</span>}
-                      </span>,
-                      strIds.has(a.id) ? addOnUnitLabel(a, 'str') : '—',
-                      resIds.has(a.id) ? addOnUnitLabel(a, 'residential') : '—',
-                    ])}
-                  />
-                )
-              })}
-            </div>
-            <p className="font-marcellus text-sm opacity-70">
-              Residential add-ons are for one-time standard and deep cleans. Recurring cleaning has no add-ons, and
-              move-in / move-out already includes everything. For anything priced per cabinet, window or door, you enter
-              how many and the price adds up for you.
-            </p>
           </section>
 
           <section aria-labelledby="policies" className="flex flex-col gap-5">
