@@ -81,6 +81,7 @@ export default function PricingPage() {
                 <ul className={goodToKnowList}>
                   <li>Before your first clean, let us know about any rooms we shouldn’t enter (like a prayer room) and any surfaces that need special care, such as hardwood floors or natural stone countertops. We’ll use the right products and methods for each.</li>
                   <li>Deep clean: we can clean behind the washer, dryer, fridge and stove. For liability reasons, please pull appliances out before we arrive; our crew doesn’t move them.</li>
+                  <li>Move-in / move-out: the home should be empty of trash, furniture and personal belongings before we arrive. We’re a cleaning service, not a junk removal service, so we don’t haul anything away. If you’d like us to clean behind the fridge, stove, washer or dryer, please pull them out before we arrive too.</li>
                   <li>Carpet and upholstery cleaning can be booked for the same visit. We partner with trusted specialists and arrive as one team.</li>
                   <li>Home organizing: our partner organizer can pack your home for a move, unpack and set up a new one, or organize a single area like a garage, closet or kids’ room.</li>
                   <li>Prefer kid- and pet-safe products? We’re happy to use them on regular cleanings. On a deep clean we use our professional products made for heavy buildup. If you’d still like us to use natural, family-friendly products on a deep clean, we can, but we can’t guarantee the same results.</li>
