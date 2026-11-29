@@ -35,6 +35,8 @@ function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
   )
 }
 
+const goodToKnowList = 'text-sm opacity-70 list-disc pl-5 flex flex-col gap-1.5'
+
 export default function PricingPage() {
   return (
     <div className="min-h-screen flex flex-col bg-stone text-dark-brown">
@@ -63,14 +65,35 @@ export default function PricingPage() {
 
           <section aria-labelledby="terms" className="flex flex-col gap-5">
             <h2 id="terms" className="font-marcellus text-2xl">Good to know</h2>
-            <ul className="font-marcellus text-sm opacity-70 list-disc pl-5 flex flex-col gap-1.5 max-w-3xl">
-              <li>Short-term rentals: try one turnover first. Join the Standard plan within {STR_PLAN.trialCreditDays} days and we take the trial off your first month.</li>
-              <li>Monthly plans include {STR_PLAN.includedTurnovers} turnovers. In a month with fewer bookings the crew uses the time for a deeper clean.</li>
-              <li>3-month minimum, then month to month with 30 days’ notice. Prepay quarterly or yearly for 10% off.</li>
-              <li>Charging cameras, locks and smart devices is included in every turnover.</li>
-              <li>Residential homes over 3,500 sq ft get a custom quote.</li>
-              <li>Post-construction: if builders are still working and an area needs another pass, the extra pass is quoted separately. Not included: debris haul-away, paint or grout removal beyond light scraping.</li>
-            </ul>
+            <div className="grid grid-cols-1 gap-8 max-w-3xl font-marcellus">
+              <div>
+                <h3 className="text-lg mb-2">Short-term rentals</h3>
+                <ul className={goodToKnowList}>
+                  <li>Try one turnover first. Join the Standard plan within {STR_PLAN.trialCreditDays} days and we take the trial off your first month.</li>
+                  <li>Monthly plans include {STR_PLAN.includedTurnovers} turnovers. In a month with fewer bookings the crew uses the time for a deeper clean.</li>
+                  <li>3-month minimum, then month to month with 30 days’ notice. Prepay quarterly or yearly for 10% off.</li>
+                  <li>Charging cameras, locks and smart devices is included in every turnover.</li>
+                </ul>
+              </div>
+              <div>
+                {/* Tatiana's wording and order, Nov 29 2026. */}
+                <h3 className="text-lg mb-2">Residential</h3>
+                <ul className={goodToKnowList}>
+                  <li>Before your first clean, let us know about any rooms we shouldn’t enter (like a prayer room) and any surfaces that need special care, such as hardwood floors or natural stone countertops. We’ll use the right products and methods for each.</li>
+                  <li>Deep clean: we can clean behind the washer, dryer, fridge and stove. For liability reasons, please pull appliances out before we arrive; our crew doesn’t move them.</li>
+                  <li>Carpet and upholstery cleaning can be booked for the same visit. We partner with trusted specialists and arrive as one team.</li>
+                  <li>Home organizing: our partner organizer can pack your home for a move, unpack and set up a new one, or organize a single area like a garage, closet or kids’ room.</li>
+                  <li>Prefer kid- and pet-safe products? We’re happy to use them on regular cleanings. On a deep clean we use our professional products made for heavy buildup. If you’d still like us to use natural, family-friendly products on a deep clean, we can, but we can’t guarantee the same results.</li>
+                  <li>Please walk through the home before our crew leaves. If anything was missed, we’ll fix it on the spot, so you’re happy with the result and there are no misunderstandings.</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-lg mb-2">Post-construction</h3>
+                <ul className={goodToKnowList}>
+                  <li>If builders are still working and an area needs another pass, the extra pass is quoted separately. Not included: debris haul-away, paint or grout removal beyond light scraping.</li>
+                </ul>
+              </div>
+            </div>
           </section>
 
           <section aria-labelledby="policies" className="flex flex-col gap-5">
