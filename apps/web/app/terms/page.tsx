@@ -58,7 +58,7 @@ export default function TermsPage() {
       <h2>Products and re-clean promise</h2>
       <ul>
         <li>By default we clean with our own professional products. If we use your products at your request, we can’t guarantee the cleaning result.</li>
-        <li>If something on the checklist was missed, tell us within 24 hours with photos and we come back to fix it at no charge.</li>
+        <li>Short-term rentals only: if something on the checklist was missed, tell us within 24 hours with photos and we come back to fix it at no charge.</li>
       </ul>
 
       <h2>Changes to these terms</h2>

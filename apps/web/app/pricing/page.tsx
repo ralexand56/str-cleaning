@@ -93,8 +93,8 @@ export default function PricingPage() {
               <p>Your own products: if you’d like eco-friendly or specific products, we can use yours on request. Leave them out where the crew can find them.</p>
               <p>Short-term rentals: toilets, showers and kitchens are always disinfected with our own disinfectant, whatever else is used, for guest safety.</p>
               <p>We don’t use harsh or strong chemicals supplied by the client. When your own products are used, we can’t guarantee the cleaning result.</p>
-              <h3 className="text-lg mt-3">Re-clean promise</h3>
-              <p>If something on the checklist was missed, tell us within 24 hours with photos and we come back to fix it at no charge.</p>
+              <h3 className="text-lg mt-3">Re-clean promise (short-term rentals)</h3>
+              <p>Short-term rentals only: if something on the checklist was missed, tell us within 24 hours with photos and we come back to fix it at no charge.</p>
             </div>
           </section>
         </div>
