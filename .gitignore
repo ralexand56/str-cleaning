@@ -154,3 +154,9 @@ apps/mobile/amplify_outputs.json
 # Amplify local sandbox build artifacts (CDK synth output, resolver templates, lambda zips) —
 # regenerated on every `ampx sandbox` run, never meant to be committed.
 apps/web/.amplify/artifacts/
+
+# macOS Finder files
+.DS_Store
+
+# Local Playwright test logs
+.playwright-mcp/
