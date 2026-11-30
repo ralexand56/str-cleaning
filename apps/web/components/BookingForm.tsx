@@ -244,6 +244,10 @@ export function BookingForm({ initial }: { initial?: CalcState }) {
   const quoteInput = useMemo(() => toQuoteInput(calc, firstDate), [calc, firstDate])
   const quote = useMemo(() => calculateQuote(quoteInput), [quoteInput])
   const timingApplies = calc.service !== 'post_construction' && !isMonthlyPlan(calc)
+  // Size is chosen in "The home" step; until then, say where instead of "choose your size".
+  const homeStepNo = steps.indexOf('home') + 1
+  const beforeHomeStep = !completed.has('home') && currentStep !== 'home'
+  const priceHint = beforeHomeStep ? `Your price shows here once you choose your property size in step ${homeStepNo}, The home.` : undefined
 
   function completeStep(step: StepId) {
     if (step === 'contact' && !intake.leadJobId) {
@@ -783,7 +787,7 @@ export function BookingForm({ initial }: { initial?: CalcState }) {
     <div className="flex gap-12 items-start pb-20 lg:pb-0">
       <div className="flex-1 min-w-0">{stepList}</div>
       <div className="hidden lg:block w-[320px] flex-shrink-0 sticky top-8">
-        <QuoteSummary quote={quote} title="Your request" />
+        <QuoteSummary quote={quote} title="Your request" emptyMessage={priceHint} />
       </div>
       {/* Phones: running total always visible. */}
       <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-stone/95 backdrop-blur border-t border-dark-brown/15 px-4 py-3 font-marcellus text-sm flex justify-between items-baseline gap-3">
@@ -795,7 +799,7 @@ export function BookingForm({ initial }: { initial?: CalcState }) {
           {quote.lines.length
             ? `${formatMoney(quote.total)}${quote.period === 'month' ? '/mo' : ''}`
             : quote.incomplete
-              ? <span className="text-sm opacity-60">Choose your size to see a price</span>
+              ? <span className="text-sm opacity-60">{beforeHomeStep ? `Price after step ${homeStepNo}` : 'Choose your size to see a price'}</span>
               : 'Custom quote'}
         </span>
       </div>

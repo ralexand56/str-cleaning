@@ -3,7 +3,16 @@ import type { Quote } from '@/lib/pricing/types'
 import { ProposedTag } from './AddOnTiles'
 
 /** Line items, total, follow-on figures and notes for a quote. Used by the calculator and booking. */
-export function QuoteSummary({ quote, title = 'Your estimate' }: { quote: Quote; title?: string }) {
+export function QuoteSummary({
+  quote,
+  title = 'Your estimate',
+  emptyMessage,
+}: {
+  quote: Quote
+  title?: string
+  /** Shown instead of the quote's own reason while the visitor hasn't reached the size choice yet. */
+  emptyMessage?: string
+}) {
   const hasPrice = quote.lines.length > 0
   return (
     <div className="rounded-2xl border border-dark-brown/12 bg-stone overflow-hidden">
@@ -20,7 +29,7 @@ export function QuoteSummary({ quote, title = 'Your estimate' }: { quote: Quote;
             <span className="flex-shrink-0 opacity-80">{l.included ? 'Included' : formatMoney(l.amount)}</span>
           </div>
         ))}
-        {!hasPrice && <p className="font-marcellus text-sm opacity-60">{quote.quoteReason ?? 'Make a few choices to see a price.'}</p>}
+        {!hasPrice && <p className="font-marcellus text-sm opacity-60">{(quote.incomplete && emptyMessage) || quote.quoteReason || 'Make a few choices to see a price.'}</p>}
       </div>
       {hasPrice && (
         <div className="border-t border-dark-brown/10 px-6 py-5 flex flex-col gap-2">
