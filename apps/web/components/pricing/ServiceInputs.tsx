@@ -373,9 +373,7 @@ export function PackageInputs({ state, update, options }: InputsProps) {
             {RESIDENTIAL_PACKAGES.map((p) => {
               const price =
                 p.key === 'recurring'
-                  ? bestFreq !== null
-                    ? `from ${formatMoney(r5(std * (1 - bestFreq)))}/visit`
-                    : `first visit ${formatMoney(r5(std * p.multiplier))}`
+                  ? `from ${formatMoney(r5(std * (1 - (bestFreq ?? 0))))}/visit`
                   : formatMoney(r5(std * p.multiplier))
               return (
                 <OptionCard

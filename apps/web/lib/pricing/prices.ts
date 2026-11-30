@@ -90,7 +90,7 @@ export interface ResidentialPackage {
   key: ResidentialPackageKey
   label: string
   description: string
-  /** Multiplier on the standard price. For recurring this is the first visit (always a deep clean). */
+  /** Multiplier on the standard price. Recurring is priced per visit by frequency instead (see FREQUENCIES). */
   multiplier: number
 }
 
@@ -98,7 +98,7 @@ export interface ResidentialPackage {
 export const RESIDENTIAL_PACKAGES: ResidentialPackage[] = [
   { key: 'recurring', label: 'Recurring cleaning',      multiplier: 1.7,
     description:
-      'Weekly, every 2 weeks or monthly; the first visit is a deep clean. A dry clean to keep your home in shape between deep cleans: ' +
+      'Weekly, every 2 weeks or monthly. A dry clean to keep your home in shape between deep cleans: ' +
       'we dust all surfaces, blinds, baseboards and the inside of window tracks, clean the kitchen and bathrooms, vacuum and mop floors, ' +
       'and take out the trash. Windows, doors, inside appliances, inside cabinets and heavy stains or grease on cabinets are not included. ' +
       'If you move appliances out, we can clean behind them too.' },

@@ -243,29 +243,18 @@ function quoteResidential(input: ResidentialQuoteInput, opts?: QuoteOptions): Qu
   const home = `${input.sqft.toLocaleString()} sq ft, ${input.beds} bd / ${input.baths} ba`
 
   if (pkg.key === 'recurring') {
-    lines.push({ label: `First visit, deep clean (${home})`, amount: r5(std * pkg.multiplier) })
-    if (input.firstTime) lines.push(firstTimeLine(r5(std * pkg.multiplier)))
-    lines.push(...timingLines(input.timing))
-
+    // Quote the recurring per-visit price only. Showing a first-visit deep clean line scared
+    // customers into thinking they had to pay for one (Tatiana, Nov 30 2026).
     const freq = visibleFrequencies(opts).find((f) => f.key === input.frequency)
-    const freqLabel = FREQUENCIES.find((f) => f.key === input.frequency)?.label.toLowerCase() ?? 'recurring'
-    if (!freq) {
-      return finish({
-        lines,
-        period: 'visit',
-        subs: [{ label: `Then per visit, ${freqLabel}`, amount: null }],
-        notes: ['The first visit is a deep clean. We’ll confirm your recurring per-visit rate with you before your first clean.'],
-        quoteRequired: false,
-      })
-    }
+    if (!freq) return incomplete('Choose how often you’d like us to come.')
     const visit = r5(std * (1 - freq.discount))
+    lines.push({ label: `Per visit, ${freq.label.toLowerCase()} (${home})`, amount: visit })
+    if (input.firstTime) lines.push(firstTimeLine(visit))
+    lines.push(...timingLines(input.timing))
     const q = finish({
       lines,
       period: 'visit',
-      subs: [
-        { label: `Then per visit, ${freq.label.toLowerCase()}`, amount: visit },
-        { label: 'About per month', amount: Math.round(visit * freq.visitsPerMonth) },
-      ],
+      subs: [{ label: 'About per month', amount: Math.round(visit * freq.visitsPerMonth) }],
       notes: [
         `${freq.label} visits are ${Math.round(freq.discount * 100)}% off a one-time standard clean (${formatMoney(r5(std))}).`,
       ],
