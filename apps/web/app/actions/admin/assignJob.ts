@@ -2,6 +2,7 @@
 
 import { requireGroup } from '@/lib/authGroups'
 import { serverDataClient } from '@/lib/data/serverClient'
+import { plain } from '@/lib/data/plain'
 
 /** Adds one more worker to a job. A job can have several workers assigned at once. */
 export async function assignWorkerToJob(input: {
@@ -42,11 +43,11 @@ export async function unassignWorkerFromJob(assignmentId: string): Promise<void>
 export async function listJobAssignments(jobId: string) {
   await requireGroup('Admins')
   const { data } = await serverDataClient.models.JobAssignment.list({ filter: { jobId: { eq: jobId } } })
-  return data
+  return plain(data)
 }
 
 export async function listActiveWorkers() {
   await requireGroup('Admins')
   const { data } = await serverDataClient.models.Worker.list({ filter: { active: { eq: true } } })
-  return data
+  return plain(data)
 }

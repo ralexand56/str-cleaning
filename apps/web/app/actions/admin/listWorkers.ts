@@ -2,11 +2,12 @@
 
 import { requireGroup } from '@/lib/authGroups'
 import { serverDataClient } from '@/lib/data/serverClient'
+import { plain } from '@/lib/data/plain'
 
 export async function listWorkers() {
   await requireGroup('Admins')
   const { data } = await serverDataClient.models.Worker.list()
-  return [...data].sort((a, b) => (a.firstName ?? '').localeCompare(b.firstName ?? ''))
+  return plain([...data].sort((a, b) => (a.firstName ?? '').localeCompare(b.firstName ?? '')))
 }
 
 export async function setWorkerActive(workerId: string, active: boolean): Promise<void> {

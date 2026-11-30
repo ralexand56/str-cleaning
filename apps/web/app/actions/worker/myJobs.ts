@@ -2,6 +2,7 @@
 
 import { getCurrentUserSub, getGroupsFromServerComponent } from '@/lib/authGroups'
 import { serverDataClient } from '@/lib/data/serverClient'
+import { plain } from '@/lib/data/plain'
 
 async function requireWorkerSub(): Promise<string> {
   const groups = await getGroupsFromServerComponent()
@@ -15,7 +16,7 @@ async function requireWorkerSub(): Promise<string> {
 export async function getCurrentWorker() {
   const sub = await requireWorkerSub()
   const { data } = await serverDataClient.models.Worker.list({ filter: { cognitoSub: { eq: sub } } })
-  return data[0] ?? null
+  return plain(data[0] ?? null)
 }
 
 export async function listMyJobs() {
@@ -34,9 +35,9 @@ export async function listMyJobs() {
   const jobs = await Promise.all(
     assignments.map((a) => serverDataClient.models.Job.get({ id: a.jobId }).then((r) => r.data))
   )
-  return jobs
+  return plain(jobs
     .filter((j): j is NonNullable<typeof j> => j !== null)
-    .sort((a, b) => (a.scheduledDate ?? '').localeCompare(b.scheduledDate ?? ''))
+    .sort((a, b) => (a.scheduledDate ?? '').localeCompare(b.scheduledDate ?? '')))
 }
 
 export async function getMyJob(jobId: string) {
@@ -58,5 +59,5 @@ export async function getMyJob(jobId: string) {
   }
 
   const { data } = await serverDataClient.models.Job.get({ id: jobId })
-  return data
+  return plain(data)
 }

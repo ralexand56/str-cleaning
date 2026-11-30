@@ -2,6 +2,7 @@
 
 import { getCurrentUserSub, getGroupsFromServerComponent } from '@/lib/authGroups'
 import { serverDataClient } from '@/lib/data/serverClient'
+import { plain } from '@/lib/data/plain'
 
 export async function addJobNote(input: { jobId: string; body: string }): Promise<void> {
   const groups = await getGroupsFromServerComponent()
@@ -24,5 +25,5 @@ export async function listJobNotes(jobId: string) {
     throw new Error('Not authorized')
   }
   const { data } = await serverDataClient.models.JobNote.list({ filter: { jobId: { eq: jobId } } })
-  return [...data].sort((a, b) => (a.createdAt ?? '').localeCompare(b.createdAt ?? ''))
+  return plain([...data].sort((a, b) => (a.createdAt ?? '').localeCompare(b.createdAt ?? '')))
 }
