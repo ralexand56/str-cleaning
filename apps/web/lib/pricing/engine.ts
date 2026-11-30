@@ -249,7 +249,7 @@ function quoteResidential(input: ResidentialQuoteInput, opts?: QuoteOptions): Qu
     if (!freq) return incomplete('Choose how often you’d like us to come.')
     const visit = r5(std * (1 - freq.discount))
     lines.push({ label: `Per visit, ${freq.label.toLowerCase()} (${home})`, amount: visit })
-    if (input.firstTime) lines.push(firstTimeLine(visit))
+    // No first-time discount on recurring: visits are already 15–20% off (Tatiana, Nov 30 2026).
     lines.push(...timingLines(input.timing))
     const q = finish({
       lines,

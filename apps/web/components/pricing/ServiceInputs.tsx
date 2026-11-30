@@ -477,14 +477,17 @@ export function ServiceInputs(props: InputsProps) {
   )
 }
 
-/** First-time client tick box: 20% off the first residential visit (not short-term rentals or post-construction). */
+/**
+ * First-time client tick box: 20% off a first one-time residential clean. Not short-term rentals,
+ * post-construction or recurring cleaning (recurring visits are already discounted; Tatiana, Nov 30 2026).
+ */
 export function FirstTimeToggle({ state, update }: { state: CalcState; update: (patch: Partial<CalcState>) => void }) {
   return (
     <label className="flex items-start gap-3 cursor-pointer w-fit font-marcellus text-sm">
       <input type="checkbox" checked={state.firstTime} onChange={(e) => update({ firstTime: e.target.checked })} className="w-4 h-4 mt-0.5" />
       <span>
         This is my first time booking with STR Cleaning Crew
-        <span className="block text-xs opacity-60">{Math.round(FIRST_TIME_DISCOUNT.percent * 100)}% off your first residential clean</span>
+        <span className="block text-xs opacity-60">{Math.round(FIRST_TIME_DISCOUNT.percent * 100)}% off your first one-time home clean (not recurring cleaning)</span>
       </span>
     </label>
   )
