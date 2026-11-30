@@ -2,6 +2,7 @@
 
 import { requireGroup } from '@/lib/authGroups'
 import { serverDataClient } from '@/lib/data/serverClient'
+import { plain } from '@/lib/data/plain'
 import type { Schema } from '@/amplify/data/resource'
 
 export type JobStatus = Schema['Job']['type']['status']
@@ -18,5 +19,5 @@ export async function listJobs(filters?: { status?: string; type?: string }): Pr
     filter: Object.keys(filter).length ? filter : undefined,
   })
 
-  return [...data].sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''))
+  return plain([...data].sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? '')))
 }

@@ -3,6 +3,7 @@
 import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses'
 import { requireGroup, getCurrentUserSub, getGroupsFromServerComponent } from '@/lib/authGroups'
 import { serverDataClient } from '@/lib/data/serverClient'
+import { plain } from '@/lib/data/plain'
 import { signMessageToken } from '@/lib/messageLink'
 
 const region = process.env.AWS_REGION ?? 'us-east-1'
@@ -57,5 +58,5 @@ export async function listJobMessages(jobId: string) {
     throw new Error('Not authorized')
   }
   const { data } = await serverDataClient.models.Message.list({ filter: { jobId: { eq: jobId } } })
-  return [...data].sort((a, b) => (a.createdAt ?? '').localeCompare(b.createdAt ?? ''))
+  return plain([...data].sort((a, b) => (a.createdAt ?? '').localeCompare(b.createdAt ?? '')))
 }
