@@ -646,6 +646,11 @@ export function BookingForm({ initial }: { initial?: CalcState }) {
             </div>
 
             {!status && (
+              <p className="font-marcellus text-sm opacity-70">
+                A card is required to send your request. Enter it below and tap Save card. Nothing is charged until after the clean.
+              </p>
+            )}
+            {!status && (
               <BookingCardCapture
                 email={contact.email}
                 firstName={contact.firstName}

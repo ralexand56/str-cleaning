@@ -112,21 +112,27 @@ function NumberField({
   max?: number
   step?: number
 }) {
+  // Keep what's typed as text so the field can be cleared: forcing an empty field back to 0 made
+  // typing "2" show "02" (Tatiana, Nov 30 2026). An empty field counts as 0 and shows 0 again on blur.
+  const [draft, setDraft] = useState<string | null>(null)
+  const shown = draft ?? (Number.isFinite(value) ? String(value) : '')
   return (
     <div className="flex-1 min-w-[120px]">
       <label htmlFor={id} className="font-marcellus text-sm opacity-60 block mb-2">{label}</label>
       <input
         id={id}
-        type="number"
-        inputMode="decimal"
-        min={min}
-        max={max}
-        step={step}
-        value={Number.isFinite(value) ? value : ''}
+        type="text"
+        inputMode={step < 1 ? 'decimal' : 'numeric'}
+        value={shown}
+        onFocus={(e) => e.target.select()}
         onChange={(e) => {
-          const n = parseFloat(e.target.value)
-          onChange(Number.isNaN(n) ? 0 : Math.max(min, n))
+          const text = e.target.value.replace(step < 1 ? /[^\d.]/g : /\D/g, '')
+          setDraft(text)
+          const n = parseFloat(text)
+          const clamped = Number.isNaN(n) ? min : Math.max(min, max !== undefined ? Math.min(max, n) : n)
+          onChange(clamped)
         }}
+        onBlur={() => setDraft(null)}
         className={numberInput}
       />
     </div>
