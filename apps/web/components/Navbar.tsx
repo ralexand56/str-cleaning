@@ -112,6 +112,10 @@ export function Navbar() {
           />
         )}
 
+        {!user && (
+          <NavLink label="Sign In" href="/sign-in" active={pathname.startsWith('/sign-in')} />
+        )}
+
         {user && <UserAvatar size={32} />}
         {user && (
           <button
