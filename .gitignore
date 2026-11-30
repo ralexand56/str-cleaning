@@ -160,3 +160,6 @@ apps/web/.amplify/artifacts/
 
 # Local Playwright test logs
 .playwright-mcp/
+
+# Local business docs (repo is public)
+private-docs/
