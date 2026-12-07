@@ -7,6 +7,7 @@ import { AccountPanel } from './AccountPanel'
 
 export const metadata = {
   title: 'My Account — STR Cleaning Crew',
+  robots: { index: false },
 }
 
 export default async function AccountPage() {

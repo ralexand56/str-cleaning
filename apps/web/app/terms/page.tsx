@@ -6,6 +6,7 @@ import { CARD_POLICY } from '@/lib/pricing/prices'
 export const metadata = {
   title: 'Terms & Conditions — STR Cleaning Crew',
   description: 'Terms for booking cleaning services and receiving text messages from STR Cleaning Crew.',
+  alternates: { canonical: '/terms' },
 }
 
 export default function TermsPage() {

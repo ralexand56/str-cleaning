@@ -7,7 +7,9 @@ import { serviceAreaText } from '@/lib/booking/serviceArea'
 
 export const metadata = {
   title: 'Pricing — STR Cleaning Crew',
-  description: 'Prices for short-term rental, residential and post-construction cleaning, with an instant estimate.',
+  description:
+    'Prices for short-term rental, residential and post-construction cleaning in Orange County and the South Bay, with an instant estimate.',
+  alternates: { canonical: '/pricing' },
 }
 
 function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {

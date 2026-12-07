@@ -4,7 +4,9 @@ import { decodeCalcState } from '@/lib/pricing/calcState'
 
 export const metadata = {
   title: 'Book Now — STR Cleaning Crew',
-  description: 'See your price and request a short-term rental, residential or post-construction cleaning.',
+  description:
+    'See your price and book short-term rental, residential or post-construction cleaning in Orange County and the South Bay.',
+  alternates: { canonical: '/book' },
 }
 
 export default async function BookPage({

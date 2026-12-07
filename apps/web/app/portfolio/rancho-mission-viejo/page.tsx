@@ -4,6 +4,9 @@ import { Navbar } from '@/components/Navbar'
 
 export const metadata = {
   title: 'Rancho Mission Viejo — STR Cleaning Crew',
+  description:
+    'Decluttering and organization of a home in Rancho Mission Viejo, CA.',
+  alternates: { canonical: '/portfolio/rancho-mission-viejo' },
 }
 
 export default function RanchoMissionViejoPage() {

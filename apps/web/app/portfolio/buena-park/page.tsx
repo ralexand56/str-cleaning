@@ -4,6 +4,9 @@ import { Navbar } from '@/components/Navbar'
 
 export const metadata = {
   title: 'Buena Park Project — STR Cleaning Crew',
+  description:
+    'Post-construction cleaning and organization of a home in Buena Park, CA.',
+  alternates: { canonical: '/portfolio/buena-park' },
 }
 
 export default function BuenaParkPage() {

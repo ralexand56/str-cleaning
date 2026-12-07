@@ -4,6 +4,9 @@ import { Navbar } from '@/components/Navbar'
 
 export const metadata = {
   title: 'Laguna Hills Project — STR Cleaning Crew',
+  description:
+    'Airbnb turnover deep cleaning and maintenance for a short-term rental in Laguna Hills, CA.',
+  alternates: { canonical: '/portfolio/laguna-hills' },
 }
 
 const IMAGES = [

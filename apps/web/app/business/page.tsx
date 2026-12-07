@@ -4,8 +4,10 @@ import { Navbar } from '@/components/Navbar'
 import { BusinessAccordion } from '@/components/BusinessAccordion'
 
 export const metadata = {
-  title: 'Business — STR Cleaning Crew',
-  description: 'Explore our business and short-term rental cleaning packages.',
+  title: 'Airbnb & Short-Term Rental Cleaning — STR Cleaning Crew',
+  description:
+    'Airbnb and vacation rental turnovers, deep cleaning, seasonal cleaning and startup cleaning for hosts and property managers in Orange County and the South Bay.',
+  alternates: { canonical: '/business' },
 }
 
 const PACKAGE_CARDS = [
