@@ -4,8 +4,10 @@ import { Navbar } from '@/components/Navbar'
 import { PackagesAccordion } from '@/components/PackagesAccordion'
 
 export const metadata = {
-  title: 'Residential — STR Cleaning Crew',
-  description: 'Explore our residential cleaning packages.',
+  title: 'House Cleaning — STR Cleaning Crew',
+  description:
+    'Regular, deep, move-in and move-out house cleaning in Orange County and the South Bay, from Irvine and Laguna Hills to Long Beach and Torrance.',
+  alternates: { canonical: '/residential' },
 }
 
 const PACKAGE_CARDS = [

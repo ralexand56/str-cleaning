@@ -10,7 +10,9 @@ const CIRCLE_IMAGES = [
 
 export const metadata = {
   title: 'About — STR Cleaning Crew',
-  description: 'Who we are and what makes us different.',
+  description:
+    'A Laguna Hills cleaning team for short-term rentals and homes across Orange County and the South Bay. Insured and bonded.',
+  alternates: { canonical: '/about' },
 }
 
 export default function AboutPage() {

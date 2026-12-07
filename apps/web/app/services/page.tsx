@@ -5,8 +5,10 @@ import { TestimonialCarousel } from '@/components/TestimonialCarousel'
 import { ServicesContactForm } from '@/components/ServicesContactForm'
 
 export const metadata = {
-  title: 'Services — STR Cleaning Crew',
-  description: 'Tailored cleaning packages for short-term rental and residential properties.',
+  title: 'Cleaning Services — STR Cleaning Crew',
+  description:
+    'Short-term rental, Airbnb, residential and post-construction cleaning in Orange County and the South Bay.',
+  alternates: { canonical: '/services' },
 }
 
 const VALUES = [

@@ -4,7 +4,9 @@ import { Navbar } from '@/components/Navbar'
 
 export const metadata = {
   title: 'Portfolio — STR Cleaning Crew',
-  description: 'A look into our short-term rental cleaning work.',
+  description:
+    'Before and after photos of our short-term rental, post-construction and organizing work in Orange County.',
+  alternates: { canonical: '/portfolio' },
 }
 
 const PROJECTS = [

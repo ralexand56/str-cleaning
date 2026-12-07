@@ -5,6 +5,7 @@ import { SITE } from '@/lib/site'
 export const metadata = {
   title: 'Privacy Policy — STR Cleaning Crew',
   description: 'How STR Cleaning Crew collects, uses and protects your information, including phone numbers and text message consent.',
+  alternates: { canonical: '/privacy' },
 }
 
 export default function PrivacyPage() {
