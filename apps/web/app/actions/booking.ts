@@ -8,6 +8,7 @@ import { intakeLines, type BookingIntake } from '@/lib/booking/intake'
 import { cleanSource } from '@/lib/tracking/source'
 import { inServiceArea } from '@/lib/booking/serviceArea'
 import { CARD_POLICY } from '@/lib/pricing/prices'
+import { sendLeadToGhl } from '@/lib/ghl/leadWebhook'
 
 const region = process.env.AWS_REGION ?? 'us-east-1'
 const ses    = new SESClient({ region })
@@ -104,6 +105,30 @@ export async function submitBooking(form: BookingFormData) {
   })
   // The data client returns errors instead of throwing, so a rejected save would otherwise pass silently.
   if (created.errors?.length) console.error('submitBooking: Job not saved', JSON.stringify(created.errors))
+
+  await sendLeadToGhl({
+    first_name: form.firstName,
+    last_name: form.lastName,
+    email: form.email,
+    phone: form.phone,
+    property_address: fullAddress,
+    bedrooms: form.beds,
+    bathrooms: form.baths,
+    square_footage: form.sqft,
+    requested_cleaning_service: `${SERVICE_LABELS[form.service]}: ${form.packageLabel}`,
+    customer_message: [
+      `Notes: ${form.notes || 'None'}`,
+      `Property: ${form.propertySize}`,
+      `Frequency: ${form.frequency}`,
+      `Preferred dates: ${form.intake.dateWindows.filter((d) => d.date).map((d) => `${d.date} ${d.window}`.trim()).join(', ') || 'Not given'}`,
+      `Add-ons: ${addOnsSummary}`,
+      `Same-day: ${form.emergencySameDay ? 'Yes' : 'No'}`,
+      `Estimate shown: ${estimateText}`,
+      ...intakeLines(form.intake).map(([k, v]) => `${k}: ${v}`),
+      created.data?.id ? `Job ID: ${created.data.id}` : 'Job ID: not saved in admin',
+    ].join('\n'),
+    form_source: 'Booking Request Form',
+  })
 
   if (form.stripePaymentMethodId && form.customerId) {
     const method = await stripe.paymentMethods.retrieve(form.stripePaymentMethodId)

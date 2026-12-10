@@ -3,6 +3,7 @@
 import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses'
 import { publicDataClient } from '@/lib/data/publicClient'
 import type { SmsConsentRecord } from '@/lib/booking/smsConsent'
+import { sendLeadToGhl } from '@/lib/ghl/leadWebhook'
 
 const region = process.env.AWS_REGION ?? 'us-east-1'
 const ses    = new SESClient({ region })
@@ -40,6 +41,20 @@ export async function submitContactInquiry(form: ContactInquiryData) {
     intake: JSON.stringify({ source: 'services-form', smsConsent: sms }),
   })
   if (created.errors?.length) console.error('submitContactInquiry: Job not saved', JSON.stringify(created.errors))
+
+  await sendLeadToGhl({
+    first_name: form.firstName,
+    last_name: form.lastName,
+    email: form.email,
+    phone: form.phone,
+    requested_cleaning_service: form.services.join(', '),
+    customer_message: [
+      form.details,
+      `Preferred start: ${form.startDate || 'Not specified'}`,
+      `SMS: booking updates ${sms.transactional ? 'yes' : 'no'}, marketing ${sms.marketing ? 'yes' : 'no'}`,
+    ].join('\n'),
+    form_source: 'Services Inquiry Form',
+  })
 
   await ses.send(new SendEmailCommand({
     Source:      NOTIFY_EMAIL,

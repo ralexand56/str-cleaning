@@ -3,6 +3,7 @@
 import { DynamoDBClient, PutItemCommand } from '@aws-sdk/client-dynamodb'
 import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses'
 import { randomUUID } from 'crypto'
+import { sendLeadToGhl } from '@/lib/ghl/leadWebhook'
 
 const region = process.env.AWS_REGION ?? 'us-east-1'
 const dynamo = new DynamoDBClient({ region })
@@ -33,6 +34,14 @@ export async function submitContact(form: ContactFormData) {
       createdAt: { S: now },
     },
   }))
+
+  await sendLeadToGhl({
+    first_name: form.firstName,
+    last_name: form.lastName,
+    email: form.email,
+    customer_message: form.message,
+    form_source: 'Contact Form',
+  })
 
   // Send email notification
   await ses.send(new SendEmailCommand({
