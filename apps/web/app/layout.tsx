@@ -18,7 +18,8 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: SITE.name,
     locale: 'en_US',
-    images: ['/images/7G2A8406.webp'],
+    // Picture shown when a link to the site is shared (WhatsApp, iMessage, Facebook).
+    images: [{ url: '/images/link-preview.jpg', width: 1200, height: 630, alt: 'STR Cleaning Crew' }],
   },
   icons: {
     icon: '/images/logo.webp',
