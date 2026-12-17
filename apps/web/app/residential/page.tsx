@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Navbar } from '@/components/Navbar'
 import { PackagesAccordion } from '@/components/PackagesAccordion'
+import { WhatsNotIncluded } from '@/components/WhatsNotIncluded'
 
 export const metadata = {
   title: 'House Cleaning — STR Cleaning Crew',
@@ -139,6 +140,8 @@ export default function ResidentialPage() {
           </div>
         </div>
       </section>
+
+      <WhatsNotIncluded />
     </div>
   )
 }

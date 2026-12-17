@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { SmsConsentBoxes } from './booking/SmsConsentBoxes'
 import { getSource } from '@/lib/tracking/source'
 import { useMemo, useState } from 'react'
@@ -691,6 +692,13 @@ export function BookingForm({ initial }: { initial?: CalcState }) {
             <p className="font-marcellus text-sm opacity-60 max-w-lg">
               This is a request, not a confirmed booking. We review it and confirm your final price and time.
               STR Cleaning Crew is fully insured and bonded.
+            </p>
+            <p className="font-marcellus text-sm max-w-lg">
+              Prices are for homes in normal condition. See{' '}
+              <Link href="/terms#not-included" target="_blank" className="underline text-dark-brown">
+                what’s not included and our Terms &amp; Conditions
+              </Link>
+              .
             </p>
             <button
               type="button"

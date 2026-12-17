@@ -17,6 +17,9 @@ export type ContactFormData = {
   lastName:  string
   email:     string
   message:   string
+  phone?:    string
+  address?:  string
+  service?:  string
 }
 
 export async function submitContact(form: ContactFormData) {
@@ -39,6 +42,9 @@ export async function submitContact(form: ContactFormData) {
     first_name: form.firstName,
     last_name: form.lastName,
     email: form.email,
+    phone: form.phone,
+    property_address: form.address,
+    requested_cleaning_service: form.service,
     customer_message: form.message,
     form_source: 'Contact Form',
   })
@@ -48,7 +54,7 @@ export async function submitContact(form: ContactFormData) {
     Source:      NOTIFY_EMAIL,
     Destination: { ToAddresses: [NOTIFY_EMAIL] },
     Message: {
-      Subject: { Data: `New Contact: ${form.firstName} ${form.lastName}` },
+      Subject: { Data: `New ${form.service ? `${form.service} request` : 'Contact'}: ${form.firstName} ${form.lastName}` },
       Body: {
         Text: {
           Data: [

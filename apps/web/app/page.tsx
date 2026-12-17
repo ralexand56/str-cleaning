@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { HeroSection } from '@/components/HeroSection'
 import { ContactForm } from '@/components/ContactForm'
+import { HomeCarePromo } from '@/components/HomeCarePromo'
 import { BookingStartPanel } from '@/components/booking/BookingStartPanel'
 
 const SOCIAL_IMAGES = [
@@ -80,6 +81,8 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+
+      <HomeCarePromo />
 
       {/* ── Reserve an Appointment ── */}
       <section className="bg-stone text-dark-brown">
