@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Navbar } from '@/components/Navbar'
 import { BookingForm } from '@/components/BookingForm'
 import { decodeCalcState } from '@/lib/pricing/calcState'
@@ -30,8 +31,11 @@ export default async function BookPage({
           <h1 className="font-marcellus text-[clamp(2.4rem,5vw,4.2rem)] leading-[1.05] mb-3 animate-rise">
             Book a Cleaning
           </h1>
-          <p className="font-marcellus text-base opacity-50 mb-14 animate-rise-delay-1">
+          <p className="font-marcellus text-base opacity-50 mb-4 animate-rise-delay-1">
             See your price as you go. We review every request and confirm your final price and time.
+          </p>
+          <p className="font-marcellus text-sm mb-14">
+            <Link href="/terms" className="underline text-dark-brown">Terms &amp; Conditions</Link>
           </p>
           <BookingForm initial={initial} />
         </div>

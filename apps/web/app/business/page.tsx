@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Navbar } from '@/components/Navbar'
 import { BusinessAccordion } from '@/components/BusinessAccordion'
+import { WhatsNotIncluded } from '@/components/WhatsNotIncluded'
 
 export const metadata = {
   title: 'Airbnb & Short-Term Rental Cleaning — STR Cleaning Crew',
@@ -157,6 +158,8 @@ export default function BusinessPage() {
           </div>
         </div>
       </section>
+
+      <WhatsNotIncluded />
     </div>
   )
 }

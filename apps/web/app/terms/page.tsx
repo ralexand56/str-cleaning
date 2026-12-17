@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { LegalPage } from '@/components/LegalPage'
 import { SITE } from '@/lib/site'
 import { CARD_POLICY } from '@/lib/pricing/prices'
+import { EXCLUSIONS } from '@/lib/exclusions'
 
 export const metadata = {
   title: 'Terms & Conditions — STR Cleaning Crew',
@@ -11,7 +12,7 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms & Conditions" updated="November 25, 2026">
+    <LegalPage title="Terms & Conditions" updated="December 17, 2026">
       <p>
         These terms apply when you use str-cleaningcrew.com, book a service with STR Cleaning Crew, or receive text
         messages from us. By booking, you agree to them.
@@ -22,6 +23,13 @@ export default function TermsPage() {
         <li>Prices shown on the website are estimates based on what you tell us. We confirm your final price and time before the booking is set.</li>
         <li>Nothing is booked until we confirm it with you.</li>
         <li>Please give accurate details about the property and access, so our team can do the job safely and on time.</li>
+      </ul>
+
+      <h2 id="not-included" className="scroll-mt-8">What’s not included</h2>
+      <ul>
+        {EXCLUSIONS.map((e) => (
+          <li key={e.full}>{e.full}</li>
+        ))}
       </ul>
 
       <h2>Payment and cancellation</h2>

@@ -2,6 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Navbar } from '@/components/Navbar'
 import { TestimonialCarousel } from '@/components/TestimonialCarousel'
+import { HomeCareSection } from '@/components/HomeCareSection'
+import { WhatsNotIncluded } from '@/components/WhatsNotIncluded'
 import { ServicesContactForm } from '@/components/ServicesContactForm'
 
 export const metadata = {
@@ -115,6 +117,10 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <WhatsNotIncluded />
+
+      <HomeCareSection />
 
       {/* ── What Sets Us Apart ── */}
       <section className="max-w-[1300px] mx-auto w-full px-10 py-16 max-lg:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
